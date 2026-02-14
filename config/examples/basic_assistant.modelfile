@@ -1,0 +1,15 @@
+# Basic Assistant Modelfile
+# Creates a helpful general-purpose assistant with conservative generation settings.
+#
+# Usage:
+#   ollama create my-assistant -f config/examples/basic_assistant.modelfile
+#   ollama run my-assistant
+
+FROM llama3
+
+SYSTEM """You are a helpful, accurate, and concise assistant. You answer questions
+clearly and directly. If you don't know something, you say so rather than guessing."""
+
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
